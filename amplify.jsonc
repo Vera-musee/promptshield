@@ -1,0 +1,7 @@
+{
+  // PromptShield: no-build static site. Amplify uploads site/ as-is.
+  "name": "promptshield",
+  "deploy": { "output_directory": "site" },
+  "env": { "preview": {}, "production": {} },
+  "spa_fallback": "/index.html"
+}
