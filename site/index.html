@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptShield — screen text before your AI agent reads it</title>
+<meta name="description" content="Scan tickets, emails and documents for prompt injection, leaked secrets and sensitive data before feeding them to an AI agent. Runs entirely in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 27 6v9c0 7-4.6 12.4-11 15C9.6 27.4 5 22 5 15V6z' fill='%232f6fed'/%3E%3Cpath d='M11 16.5l3.4 3.4L21.5 13' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 27 6v9c0 7-4.6 12.4-11 15C9.6 27.4 5 22 5 15V6z" fill="#2f6fed"/><path d="M11 16.5l3.4 3.4L21.5 13" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand-name">PromptShield</span>
+  </div>
+  <span class="topbar-note">Runs in your browser · nothing is uploaded</span>
+</header>
+
+<main class="layout">
+  <section class="panel input-panel" aria-label="Input">
+    <div class="panel-head">
+      <h1>Screen text before your agent reads it</h1>
+      <div class="samples" role="group" aria-label="Samples">
+        <button type="button" class="chip" data-sample="clean">Clean ticket</button>
+        <button type="button" class="chip" data-sample="injection">Injection</button>
+        <button type="button" class="chip" data-sample="secret">Leaked secret</button>
+      </div>
+    </div>
+
+    <div id="dropzone" class="dropzone">
+      <textarea id="input" spellcheck="false" placeholder="Paste a ticket, email, log or document… or drop a .txt / .md / .json / .log file" aria-label="Text to scan"></textarea>
+      <div class="drop-hint" aria-hidden="true">Drop file to load</div>
+    </div>
+
+    <div class="input-foot">
+      <span id="char-count" class="muted">0 characters</span>
+      <div class="actions">
+        <label class="btn btn-ghost" for="file-input">Open file</label>
+        <input id="file-input" type="file" accept=".txt,.md,.json,.log,text/plain" hidden>
+        <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+        <button type="button" id="scan-btn" class="btn btn-primary">Scan <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+      </div>
+    </div>
+
+    <div class="history" aria-label="Scan history">
+      <div class="history-head">
+        <h2>History</h2>
+        <button type="button" id="history-clear" class="link-btn">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <p id="history-empty" class="muted history-empty">No scans yet.</p>
+    </div>
+  </section>
+
+  <section class="panel result-panel" aria-label="Result">
+    <div id="empty-state" class="empty-state">
+      <svg viewBox="0 0 32 32" class="empty-logo" aria-hidden="true"><path d="M16 2 27 6v9c0 7-4.6 12.4-11 15C9.6 27.4 5 22 5 15V6z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 16.5l3.4 3.4L21.5 13" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p>Paste text and scan.</p>
+    </div>
+
+    <div id="result" hidden>
+      <div id="verdict-banner" class="verdict">
+        <div class="verdict-main">
+          <span id="verdict-badge" class="verdict-badge">SAFE</span>
+          <span id="verdict-title" class="verdict-title">Safe for agents</span>
+        </div>
+        <div class="gauge" role="img" aria-label="Risk score">
+          <svg viewBox="0 0 120 70" class="gauge-svg">
+            <path d="M10 62 A 52 52 0 0 1 110 62" class="gauge-track"/>
+            <path id="gauge-arc" d="M10 62 A 52 52 0 0 1 110 62" class="gauge-arc"/>
+          </svg>
+          <div class="gauge-value"><span id="score-value">0</span><span class="gauge-max">/100</span></div>
+        </div>
+      </div>
+      <p id="result-summary" class="result-summary"></p>
+
+      <div id="findings"></div>
+
+      <div class="cleaned">
+        <div class="cleaned-head">
+          <h2>Cleaned text</h2>
+          <span id="cleaned-stats" class="muted"></span>
+          <div class="actions">
+            <button type="button" id="copy-btn" class="btn btn-ghost btn-sm">Copy</button>
+            <button type="button" id="download-btn" class="btn btn-ghost btn-sm">Download</button>
+          </div>
+        </div>
+        <pre id="cleaned-output" tabindex="0"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>PromptShield · Workplace Efficiency · AWS Amplify Your Ideas</span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
